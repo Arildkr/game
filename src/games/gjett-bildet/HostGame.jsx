@@ -96,7 +96,11 @@ function HostGame() {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [tempAnswer, setTempAnswer] = useState(null);
   const [localPlayers, setLocalPlayers] = useState([]);
-  const [wrongGuessDisplay, setWrongGuessDisplay] = useState(null);
+  // Just a trigger for the shared-screen "wrong" beat - deliberately doesn't
+  // carry the player's name or guess text, so a wrong answer never shows up
+  // publicly on the projector. The player still sees their own guess and
+  // result privately on their own device via game:guess-result.
+  const [showWrongFeedback, setShowWrongFeedback] = useState(false);
   const [currentMode, setCurrentMode] = useState('blur'); // Aktiv modus for dette bildet
   const [focalPoint, setFocalPoint] = useState({ x: 50, y: 50 }); // Tilfeldig fokuspunkt for mask/zoom
   const [answerTimeLeft, setAnswerTimeLeft] = useState(15); // Tidsfrist for svar (synkronisert med elev)
@@ -189,7 +193,7 @@ function HostGame() {
       setPhase('checking');
     };
 
-    const handleGuessResult = ({ playerId, isCorrect, correctAnswer, points, guess, players: updatedPlayers }) => {
+    const handleGuessResult = ({ playerId, isCorrect, correctAnswer, points, players: updatedPlayers }) => {
       setLastResult({ playerId, isCorrect, correctAnswer, points });
       setPendingGuess(null);
 
@@ -200,18 +204,10 @@ function HostGame() {
       if (isCorrect) {
         setRevealStep(REVEAL_STEPS.length - 1); // Vis hele bildet
         setPhase('roundEnd');
-        setWrongGuessDisplay(null);
+        setShowWrongFeedback(false);
       } else {
-        const playerName = updatedPlayers?.find(p => p.id === playerId)?.name || 'Ukjent';
-        setWrongGuessDisplay({
-          playerName,
-          guess: guess || 'Ukjent svar',
-          correctAnswer
-        });
-
-        setTimeout(() => {
-          setWrongGuessDisplay(null);
-        }, 3000);
+        setShowWrongFeedback(true);
+        setTimeout(() => setShowWrongFeedback(false), 3000);
 
         setCurrentPlayer(null);
         setPhase('playing');
@@ -518,11 +514,10 @@ function HostGame() {
                 </div>
               )}
 
-              {wrongGuessDisplay && (
+              {showWrongFeedback && (
                 <div className="wrong-guess-display">
                   <div className="wrong-icon">❌</div>
-                  <p><strong>{wrongGuessDisplay.playerName}</strong>: "{wrongGuessDisplay.guess}"</p>
-                  <p className="wrong-text">Feil svar!</p>
+                  <p className="wrong-text">Feil svar – buzzeren er åpen igjen!</p>
                 </div>
               )}
             </div>
