@@ -493,7 +493,12 @@ function HostGame() {
 
               {!currentPlayer && buzzerQueue.length > 0 && phase === 'playing' && (
                 <div className="buzzer-section">
-                  <h3>Buzzerkø ({buzzerQueue.length})</h3>
+                  <h3>
+                    Buzzerkø ({buzzerQueue.length})
+                    {buzzerQueue.length > BUZZER_DISPLAY_LIMIT && (
+                      <span className="buzzer-more">+{buzzerQueue.length - BUZZER_DISPLAY_LIMIT} venter</span>
+                    )}
+                  </h3>
                   <ul className="buzzer-list">
                     {buzzerQueue.slice(0, BUZZER_DISPLAY_LIMIT).map((playerId, index) => (
                       <li key={playerId} className="buzzer-item">
@@ -503,9 +508,6 @@ function HostGame() {
                       </li>
                     ))}
                   </ul>
-                  {buzzerQueue.length > BUZZER_DISPLAY_LIMIT && (
-                    <p className="buzzer-more">+ {buzzerQueue.length - BUZZER_DISPLAY_LIMIT} flere venter</p>
-                  )}
                 </div>
               )}
 

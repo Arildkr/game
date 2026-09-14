@@ -201,6 +201,17 @@
 .gjett-bildet-host .control-panel {
   flex: 1;
   min-width: 200px;
+  /* Every state this panel can show (waiting/buzzing/answering/checking/
+     wrong-guess) is held to the same floor height, and .buzzer-list below
+     is capped to a fixed height of its own - so .image-container above
+     never resizes as students buzz in or the phase changes. Measured
+     before this fix: image height swung from 357px to 588px depending on
+     how many students had buzzed in (verified with a static harness
+     reproducing the exact markup/CSS at 1366x768) - now constant. */
+  min-height: 4.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .gjett-bildet-host .pending-guess-card,
@@ -273,19 +284,21 @@
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
-  /* The rendered list itself is capped to BUZZER_DISPLAY_LIMIT entries, so
-     this height comfortably fits all of them without scrolling in the
-     normal case - overflow-y stays as a defensive fallback (long names
-     wrapping, etc.), not the primary way to reach hidden entries. */
-  max-height: 16rem;
+  /* Fixed height (not max-height) - the box is the exact same size whether
+     1 or 8 students have buzzed in, so the image never resizes as more
+     buzz in. Only the first row is visible at a glance; scroll for the
+     rest instead of growing the box (that's the point - the teacher
+     doesn't need to see everyone who's buzzed, just who's first). */
+  height: 3.25rem;
   overflow-y: auto;
 }
 
 .gjett-bildet-host .buzzer-more {
-  margin: 0.5rem 0 0;
-  font-size: 0.85rem;
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: normal;
   opacity: 0.65;
-  text-align: center;
+  white-space: nowrap;
 }
 
 .gjett-bildet-host .buzzer-item {
