@@ -241,6 +241,60 @@ Serveren må deployes separat på Render (som for Slange). Den håndterer:
 
 ---
 
+### 7. Forklar tegningen (planlagt, venter på bildebank)
+**Kilde:** Brukt i klasserommet via Krusedull (visket ut krusedullen, en elev forklarte en tegning muntlig).
+**Status:** Ikke påbegynt. Bildebanken lages først (se under). Selve modulen bygges når første porsjon bilder finnes.
+
+**Idé:** Én elev (eller to) ser en tegning på egen skjerm og forklarer den muntlig for klassen. Resten tegner hver sin versjon. Tegningene vises anonymt i galleri, originalen avsløres, og klassen stemmer på den som ligner mest.
+
+**Flyt:**
+1. Venter-fase: elever kan trykke **«Jeg vil forklare»**
+2. Læreren ser hvem som har meldt seg og velger 1–2 forklarere (kan også velge en som ikke har meldt seg)
+3. Forklareren får **2–3 tilfeldige tegninger** på sin skjerm og velger én (læreren kan på forhånd begrense til kategori/vanskelighetsgrad). Den valgte vises stort på forklarerens skjerm
+4. Forklareren forklarer muntlig, resten tegner på blankt lerret
+5. Lærer: **Lever** → lerretene låses, tegningene sendes inn
+6. Lærer: **Vis galleri** → alle tegningene vises anonymt på storskjermen (læreren kan fjerne upassende, som i Krusedull)
+7. Lærer: **Vis originalen** → originalen vises på storskjermen
+8. Lærer: **Avstemning** → elevene stemmer på den som ligner mest på originalen. Originalen vises ved siden av på elevskjermene. Anonymt, ingen kan stemme på sin egen
+9. Lærer: **Resultat** → vinneren og originalen side om side (og topp 3)
+10. Neste runde: tilbake til frivillig-valg
+
+**Viktig prinsipp:** Lærerskjermen står på storskjermen. Originalen og valgalternativene skal **aldri** vises der før steg 7. Derfor velger forklareren tegningen, ikke læreren.
+
+**Host-visning (storskjerm):**
+- Frivillig-liste og valg av forklarer(e)
+- Under tegning: «Forklarer: [navn]», antall som har levert, ingen original
+- Knappene i rekkefølge: Lever → Vis galleri → Vis originalen → Avstemning → Resultat → Neste runde
+- Galleri, avsløring og resultat som over
+
+**Elev-visning:**
+- Venter: «Jeg vil forklare»-knapp (kan trekkes tilbake)
+- Forklarer: 2–3 alternativer, så den valgte tegningen i full størrelse og eventuelt en nedtelling. Tegner ikke
+- Tegner: blankt lerret med samme verktøy som Krusedull (stort lerret, 5:4)
+- Avstemning: galleri uten egen tegning, originalen vist ved siden av
+
+**Teknisk:**
+- Gjenbruk så mye som mulig fra Krusedull (`squiggle-story`): tegneverktøy, innlevering, galleri, fjerning, anonym avstemning med filtrering av egen tegning
+- Serveren sender bildevalgene og originalen **bare** til forklarer-socketene, ikke som broadcast, før steg 7
+- Hvis forklareren kobler fra: læreren kan velge en ny
+
+**Åpne spørsmål:**
+- Skal forklareren stemme? (Enklest: ja, som alle andre)
+- Én eller to stemmer per elev? (Krusedull har 1–2)
+- Nedtelling for forklaring og tegning, eller bare manuelt?
+- Poeng til forklareren basert på hvor godt klassen traff?
+
+**Bildebank (lages først):**
+- Liggende 5:4 (for eksempel 1000×800 px), hvit bakgrunn, PNG/WebP < 150 kB
+- Enkel tegneseriestil, tydelige konturer, flate farger som finnes i tegnepaletten, ingen skygger
+- 4–8 tydelige elementer med klar plassering, og én humoristisk vri. Skal kunne forklares og tegnes på 3–5 min
+- Ingen tekst i bildene. Ingen humor på kropp/utseende hos mennesker (dyr, ting og absurde situasjoner er tryggere)
+- Filnavn `kategori-nr` (for eksempel `dyr-07.png`), og vanskelighetsgrad lett/middels/vanskelig i datafilen
+- Mål: 40–60 til start. Plassering: `public/assets/forklar/`, med datafil `src/data/forklarImages.js` (som `gjettBildetImages.js`)
+- Ved AI-generering: samme stilbeskrivelse hver gang, for eksempel *«simple cartoon line drawing, thick black outlines, flat colors, white background, no shading»*
+
+---
+
 ## Implementasjonsrekkefølge
 
 ### Fase 1: Grunnleggende infrastruktur ✅
