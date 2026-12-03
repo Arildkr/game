@@ -371,7 +371,59 @@
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   cursor: crosshair;
-  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+  /* Fyll bredden, men la verktøyene under få plass i høyden (4:5-forhold) */
+  width: min(100%, calc((100vh - 330px) * 1.25));
+  width: min(100%, calc((100dvh - 330px) * 1.25));
+  min-width: min(100%, 320px);
+  height: auto;
+}
+
+/* Brede skjermer (PC/nettbrett på tvers): verktøy ved siden av lerretet */
+@media (min-width: 900px) and (orientation: landscape) {
+  .squigglestory-player .player-main {
+    padding: 0.5rem 1rem;
+  }
+
+  .squigglestory-player .drawing-phase {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto 1fr;
+    justify-content: center;
+    align-items: start;
+    column-gap: 1.5rem;
+  }
+
+  .squigglestory-player .drawing-phase .instruction {
+    grid-column: 1 / -1;
+    margin-bottom: 0.5rem;
+  }
+
+  .squigglestory-player .drawing-phase .canvas-container {
+    margin-bottom: 0;
+  }
+
+  .squigglestory-player .drawing-canvas {
+    width: min(calc(100vw - 340px), calc((100vh - 140px) * 1.25));
+    width: min(calc(100vw - 340px), calc((100dvh - 140px) * 1.25));
+  }
+
+  .squigglestory-player .drawing-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: center;
+    width: 220px;
+  }
+
+  .squigglestory-player .drawing-side .color-picker {
+    max-width: 200px;
+  }
+
+  .squigglestory-player .drawing-side .action-buttons {
+    flex-direction: column;
+  }
 }
 
 .squigglestory-player .drawing-tools {
@@ -513,7 +565,9 @@
 .squigglestory-player .preview-canvas {
   background: white;
   border-radius: 12px;
+  width: 350px;
   max-width: 100%;
+  height: auto;
 }
 
 /* Gallery phase */

@@ -3,6 +3,14 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useGame } from '../../contexts/GameContext';
 import './SquiggleStory.css';
 
+// Krusedullene og strekene lagres i et logisk koordinatsystem (350x280),
+// men lerretet tegnes i høyere oppløsning slik at det kan vises stort.
+const LOGICAL_W = 350;
+const LOGICAL_H = 280;
+const SCALE = 2.5;
+const CANVAS_W = LOGICAL_W * SCALE;
+const CANVAS_H = LOGICAL_H * SCALE;
+
 function PlayerGame() {
   const { socket, playerName, leaveRoom, myPlayerId } = useGame();
 
@@ -89,8 +97,10 @@ function PlayerGame() {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
 
     // Draw the initial squiggle
     if (squiggle && squiggle.points && squiggle.points.length > 1) {
@@ -147,8 +157,8 @@ function PlayerGame() {
   const getPosition = (e) => {
     const canvas = canvasRef.current;
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
+    const scaleX = LOGICAL_W / rect.width;
+    const scaleY = LOGICAL_H / rect.height;
 
     let clientX, clientY;
     if (e.touches) {
@@ -160,8 +170,8 @@ function PlayerGame() {
     }
 
     return {
-      x: Math.round((clientX - rect.left) * scaleX),
-      y: Math.round((clientY - rect.top) * scaleY)
+      x: Math.round((clientX - rect.left) * scaleX * 10) / 10,
+      y: Math.round((clientY - rect.top) * scaleY * 10) / 10
     };
   };
 
@@ -184,7 +194,7 @@ function PlayerGame() {
 
     if (last) {
       const dist = Math.sqrt(Math.pow(pos.x - last.x, 2) + Math.pow(pos.y - last.y, 2));
-      if (dist < 3) return;
+      if (dist < 1.5) return;
     }
 
     setCurrentStroke(prev => [...prev, pos]);
@@ -276,8 +286,8 @@ function PlayerGame() {
             <div className="canvas-container">
               <canvas
                 ref={canvasRef}
-                width={350}
-                height={280}
+                width={CANVAS_W}
+                height={CANVAS_H}
                 className="drawing-canvas"
                 onMouseDown={startDrawing}
                 onMouseMove={draw}
@@ -290,6 +300,7 @@ function PlayerGame() {
               />
             </div>
 
+            <div className="drawing-side">
             <div className="drawing-tools">
               <div className="color-picker">
                 {colors.map(c => (
@@ -348,6 +359,7 @@ function PlayerGame() {
                 Send inn
               </button>
             </div>
+            </div>
           </div>
         )}
 
@@ -361,8 +373,8 @@ function PlayerGame() {
             <div className="submitted-preview">
               <canvas
                 ref={canvasRef}
-                width={350}
-                height={280}
+                width={CANVAS_W}
+                height={CANVAS_H}
                 className="preview-canvas"
               />
             </div>
